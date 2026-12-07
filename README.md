@@ -64,6 +64,8 @@ If the tile says ccusage is missing a command, your ccusage predates `ccusage cl
 
 ![Widget](design/github/screenshot.png)
 
+Every screenshot here is marked SAMPLE VIEW; its numbers are the selftest's made-up set, not real usage.
+
 The tile appears on the desktop and updates itself. No interaction needed. If ccusage is missing the tile says so instead of showing a number; a day with no Claude Code use reads 0.
 
 ## Project structure
@@ -76,7 +78,7 @@ bin/ccusage-today.sh      the extractor, one JSON line; the widget embeds the sa
 tests/selftest.sh         parity, output states, cache (bash tests/selftest.sh)
 widget.json               gallery manifest
 design/                   brand assets, tokens, BRAND.md
-docs/                     older screenshot
+docs/                     screenshots
 CHANGELOG.md              dated changes
 CLAUDE.md                 decision log, public
 LICENSE, TRADEMARKS.md    MIT for the code; brand assets reserved
@@ -85,6 +87,8 @@ LICENSE, TRADEMARKS.md    MIT for the code; brand assets reserved
 ## Using the same number elsewhere
 
 `bin/ccusage-today.sh` prints today's figures as one JSON object (`status` is `ok`, `empty`, or `error`). A menu bar tile or any other script can call it instead of running ccusage again: consumers polling every 30 seconds share one ccusage call through a small per-user cache file (20 seconds of freshness, keyed by day, owner-only, never caches an error). The widget stays a single self-contained file, so it carries a verbatim copy of the script body; CI and the selftest diff the two and fail on drift. Set `CLAUDE_TOKENS_CACHE_DIR` to move the cache.
+
+![The extractor's JSON, one field per line through jq](docs/screenshots/extractor-json.png)
 
 ## Optional: plan ROI line
 
@@ -97,6 +101,8 @@ The cost figure is ccusage's API-pricing equivalent of your usage. It is not a b
 ## Development
 
 The widget's `command:` block is a verbatim copy of `bin/ccusage-today.sh` from its marker line down. To change how the number is computed: edit the script, paste the same lines into `claude-tokens.widget/index.coffee`, run `bash tests/selftest.sh` (fake ccusage, isolated cache, no real data touched), rebuild the gallery zip with `COPYFILE_DISABLE=1 zip -r -X claude-tokens.widget.zip claude-tokens.widget`, and copy `index.coffee` over your installed widget. CI repeats the zip check, the parity diff and the selftest on every push, and only then updates the `master` publish pointer. Two things the selftest guards that are easy to miss: the command block must not contain a backslash (CoffeeScript consumes it before the shell sees it), and it must parse under plain `sh`.
+
+![bash tests/selftest.sh, every check ok](docs/screenshots/selftest.png)
 
 ## Note on branches
 
