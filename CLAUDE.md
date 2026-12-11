@@ -8,13 +8,13 @@
 4. Keep .gitignore covering .env, .env.*, and secrets.* (with !*.example exemptions). Never weaken it.
 5. The gitleaks CI workflow (.github/workflows/gitleaks.yml) stays. Never remove or bypass it.
 
-## 2026-09-02: fleet audit pass (kk1)
+## 2026-09-02: fleet audit pass (account 1)
 - The gallery zip was stale: it still carried the pre-refresh icon colours (#2FD4C4/#F7F5F2) two weeks after the 2026-08-24 brand refresh, because CI only checked that the path existed inside the zip. CI now diffs the zip payload against the source byte for byte and fails on AppleDouble entries; the zip was rebuilt with `COPYFILE_DISABLE=1 zip -r -X`.
 - Widget command collapsed to one bounded ccusage call (`--since` yesterday) and one jq pass that builds the JSON, so a null field can no longer break the payload and the 30s tick stops scanning the whole history. Day-key selector `(.date // .period)` is now also used by the menu bar host's copy of this readout, so the two never disagree.
 - docs/STATE.md remote name corrected to claude-tokens.
 - Deferred to the fleet roadmap: a "today as share of the derived weekly budget" row once the statusline suite ships its sample history.
 
-## 2026-09-13: Claude-only scope, offline pricing, shared extractor (kk2)
+## 2026-09-13: Claude-only scope, offline pricing, shared extractor (account 2)
 - BUG FIXED: `ccusage daily` (20.x) sums every coding agent it detects (`agent: "all"`), so on days Codex CLI ran the tile over-reported by up to three orders of magnitude (2026-09-03: 28.97M shown, 42.4k actual). Read `ccusage claude daily` (day key `.date`; keep the `(.date // .period)` selector). RULE: never the bare `daily` in this repo.
 - `--offline` on the ccusage call: the bare call fetched a pricing table on every 30 s tick (2 to 9 s of wait); figures are byte-identical from the bundled table. README's "no network" claim depends on this flag staying.
 - `bin/ccusage-today.sh` is the single extractor (one JSON line, status ok|empty|error, optional plan fields). The widget's `command:` block is a VERBATIM copy of the script after the `# --- widget command` marker; CI (`verify-widget-zip.yml`) diffs the two and runs `tests/selftest.sh` (23 checks) on Ubuntu, so keep both copies in step and keep the body free of backslashes (CoffeeScript eats them) and bash-only syntax (it must parse under `sh`).

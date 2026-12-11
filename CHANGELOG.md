@@ -24,6 +24,13 @@ landed on `main`; `master` follows automatically (publish pointer, see README).
   in step; selftest gains four checks (27 total), and reverting the change
   makes two of them fail.
 
+## 2026-09-17
+
+- Widget look: SF Pro font stack with equal-width digits; brighter title,
+  subtitle, rows and cost lines; small lines raised to 12px. The default
+  position is now top 900, left 728, and the card is 304 px wide. The
+  gallery zip was rebuilt to match on 2026-09-18.
+
 ## 2026-09-13
 
 - Optional plan ROI row: `~/.config/claude-tokens/plan-usd-month` (one
@@ -67,9 +74,9 @@ landed on `main`; `master` follows automatically (publish pointer, see README).
 ## 2026-08-05
 
 - CI `sync-master` job force-updates `master` to `main` after the zip check,
-  because the Ubersicht gallery links this widget at `master` URLs.
+  because the Übersicht gallery links this widget at `master` URLs.
 
 ## 2026-08-01
 
-- v1.0 accepted into the Ubersicht widget gallery (issue #710). Zip layout
+- v1.0 accepted into the Übersicht widget gallery (issue #710). Zip layout
   fixed to wrap the `.widget` folder; CI check added.
